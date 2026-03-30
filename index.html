@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface2: #f0efe9;
+      --border: #e2e0d8;
+      --text: #1a1916;
+      --text2: #6b6960;
+      --text3: #a8a59e;
+      --accent: #2d5a27;
+      --accent-light: #e8f0e7;
+      --accent-text: #1e3d1a;
+      --blue-bg: #e8eef8;
+      --blue-text: #1e3463;
+      --amber-bg: #faf0dc;
+      --amber-text: #5c3d0a;
+      --red: #c0392b;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    header {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--text2);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 620px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 600;
+      font-family: 'DM Mono', monospace;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      max-width: 620px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .form-full { margin-bottom: 10px; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text3);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus { border-color: var(--accent); }
+    input::placeholder { color: var(--text3); }
+
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.88; }
+
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .entry:last-child { border-bottom: none; padding-bottom: 0; }
+    .entry:first-child { padding-top: 0; }
+
+    .entry-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .entry-meta {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 3px;
+    }
+
+    .badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .badge {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .badge-sets { background: var(--accent-light); color: var(--accent-text); }
+    .badge-reps { background: var(--blue-bg); color: var(--blue-text); }
+    .badge-weight { background: var(--amber-bg); color: var(--amber-text); }
+
+    .entry-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .entry-date { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+    .del-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text3);
+      font-size: 13px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      transition: color 0.1s;
+      line-height: 1;
+    }
+    .del-btn:hover { color: var(--red); }
+
+    .empty {
+      text-align: center;
+      color: var(--text3);
+      font-size: 13px;
+      padding: 2rem 0;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text2);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.1s;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Workout Tracker</h1>
+  <p>Log your exercises and track progress over time.</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num" id="s-sessions">0</div><div class="stat-label">Sessions</div></div>
+  <div class="stat"><div class="stat-num" id="s-exercises">0</div><div class="stat-label">Exercises</div></div>
+  <div class="stat"><div class="stat-num" id="s-sets">0</div><div class="stat-label">Total sets</div></div>
+</div>
+
+<div class="card">
+  <h2>Log an exercise</h2>
+  <div class="form-full">
+    <label>Exercise name</label>
+    <input type="text" id="f-exercise" placeholder="e.g. Bench Press" />
+  </div>
+  <div class="form-full">
+    <label>Category</label>
+    <select id="f-category">
+      <option value="Strength">Strength</option>
+      <option value="Cardio">Cardio</option>
+      <option value="Flexibility">Flexibility</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <div><label>Sets</label><input type="number" id="f-sets" min="1" placeholder="3" /></div>
+    <div><label>Reps</label><input type="number" id="f-reps" min="1" placeholder="10" /></div>
+  </div>
+  <div class="form-row">
+    <div><label>Weight (kg)</label><input type="number" id="f-weight" min="0" step="0.5" placeholder="60" /></div>
+    <div><label>Notes (optional)</label><input type="text" id="f-notes" placeholder="felt strong!" /></div>
+  </div>
+  <button class="btn" onclick="logWorkout()">Log exercise</button>
+</div>
+
+<div class="card">
+  <h2>History</h2>
+  <div class="filter-row" id="filter-row">
+    <button class="filter-btn active" onclick="setFilter('All', this)">All</button>
+    <button class="filter-btn" onclick="setFilter('Strength', this)">Strength</button>
+    <button class="filter-btn" onclick="setFilter('Cardio', this)">Cardio</button>
+    <button class="filter-btn" onclick="setFilter('Flexibility', this)">Flexibility</button>
+    <button class="filter-btn" onclick="setFilter('Other', this)">Other</button>
+  </div>
+  <div id="history-list"></div>
+</div>
+
+<script>
+  let entries = [];
+  let activeFilter = 'All';
+
+  try { entries = JSON.parse(localStorage.getItem('wt_entries') || '[]'); } catch(e) {}
+
+  function save() { try { localStorage.setItem('wt_entries', JSON.stringify(entries)); } catch(e) {} }
+
+  function logWorkout() {
+    const ex = document.getElementById('f-exercise').value.trim();
+    if (!ex) { alert('Please enter an exercise name.'); return; }
+    const entry = {
+      id: Date.now(),
+      exercise: ex,
+      category: document.getElementById('f-category').value,
+      sets: document.getElementById('f-sets').value || '',
+      reps: document.getElementById('f-reps').value || '',
+      weight: document.getElementById('f-weight').value || '',
+      notes: document.getElementById('f-notes').value.trim(),
+      date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+      time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+    };
+    entries.unshift(entry);
+    save();
+    ['f-exercise','f-sets','f-reps','f-weight','f-notes'].forEach(id => document.getElementById(id).value = '');
+    render();
+  }
+
+  function deleteEntry(id) {
+    if (!confirm('Remove this entry?')) return;
+    entries = entries.filter(e => e.id !== id);
+    save();
+    render();
+  }
+
+  function setFilter(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const filtered = activeFilter === 'All' ? entries : entries.filter(e => e.category === activeFilter);
+    const list = document.getElementById('history-list');
+
+    if (!filtered.length) {
+      list.innerHTML = '<div class="empty">No entries yet' + (activeFilter !== 'All' ? ' in this category' : '') + '. Log your first exercise above!</div>';
+    } else {
+      list.innerHTML = filtered.map(e => `
+        <div class="entry">
+          <div>
+            <div class="entry-name">${e.exercise}</div>
+            <div class="entry-meta">${e.category}${e.notes ? ' · ' + e.notes : ''}</div>
+            <div class="badges">
+              ${e.sets ? `<span class="badge badge-sets">${e.sets} sets</span>` : ''}
+              ${e.reps ? `<span class="badge badge-reps">${e.reps} reps</span>` : ''}
+              ${e.weight ? `<span class="badge badge-weight">${e.weight} kg</span>` : ''}
+            </div>
+          </div>
+          <div class="entry-right">
+            <div class="entry-date">${e.date} ${e.time}</div>
+            <button class="del-btn" onclick="deleteEntry(${e.id})">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const totalSets = entries.reduce((s, e) => s + (parseInt(e.sets) || 0), 0);
+    const days = new Set(entries.map(e => e.date)).size;
+    document.getElementById('s-sessions').textContent = days;
+    document.getElementById('s-exercises').textContent = entries.length;
+    document.getElementById('s-sets').textContent = totalSets;
+  }
+
+  render();
+</script>
+</body>
+</html>
