@@ -29,20 +29,45 @@
       --gray-bg: #f0f0ee;
       --gray-text: #444440;
       --red: #c0392b;
-      --red-bg: #fdecea;
     }
 
     body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1rem 4rem; }
 
-    header { max-width: 660px; margin: 0 auto 2rem; }
+    header { max-width: 660px; margin: 0 auto 1.5rem; }
     header h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
-    header p { color: var(--text2); font-size: 14px; margin-top: 4px; }
+    header p  { color: var(--text2); font-size: 14px; margin-top: 4px; }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 660px; margin: 0 auto 1.5rem; }
-    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
-    .stat-num { font-size: 26px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--text); }
-    .stat-label { font-size: 11px; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+    /* ── Dashboard ── */
+    #dashboard { max-width: 660px; margin: 0 auto 1.5rem; }
+    #dashboard-empty { font-size: 13px; color: var(--text3); text-align: center; padding: 1rem 0; }
 
+    .dash-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dash-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .dash-cat { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); }
+    .dash-count { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+    .dash-main { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .dash-sub  { font-size: 12px; color: var(--text2); }
+
+    .dash-spark { display: block; width: 100%; height: 32px; margin-top: 2px; }
+
+    /* ── Form card ── */
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; max-width: 660px; margin: 0 auto 1.25rem; }
     .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 1rem; color: var(--text); }
 
@@ -54,11 +79,16 @@
 
     input, select {
       width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
-      font-family: 'DM Sans', sans-serif; font-size: 14px; background: var(--bg);
+      font-family: 'DM Mono', monospace; font-size: 14px; background: var(--bg);
       color: var(--text); outline: none; transition: border-color 0.15s;
+    }
+    input[type="text"], input[type="number"], input[type="date"] {
+      font-family: 'DM Sans', sans-serif;
     }
     input:focus, select:focus { border-color: var(--accent); }
     input::placeholder { color: var(--text3); }
+    input.time-input { font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+    input.time-input.invalid { border-color: var(--red); background: #fff8f8; }
 
     .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
     .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); font-weight: 500; margin-bottom: 10px; }
@@ -87,8 +117,6 @@
     .badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; }
     .badge { font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500; padding: 3px 9px; border-radius: 99px; }
     .badge-sets   { background: var(--accent-light); color: var(--accent-text); }
-    .badge-reps   { background: var(--blue-bg);      color: var(--blue-text);   }
-    .badge-weight { background: var(--amber-bg);     color: var(--amber-text);  }
     .badge-dist   { background: var(--teal-bg);      color: var(--teal-text);   }
     .badge-steps  { background: var(--purple-bg);    color: var(--purple-text); }
     .badge-dur    { background: var(--gray-bg);      color: var(--gray-text);   }
@@ -110,7 +138,7 @@
     .filter-btn { font-size: 12px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text2); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.1s; }
     .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Modal overlay */
+    /* Modal */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; overflow-y: auto; z-index: 100; }
     .modal { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); padding: 1.75rem; width: 100%; max-width: 600px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
@@ -120,6 +148,10 @@
     .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1rem; }
 
     .hidden { display: none !important; }
+
+    @media (max-width: 440px) {
+      .dash-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -129,20 +161,20 @@
   <p>Log your exercises and track progress over time.</p>
 </header>
 
-<div class="stats">
-  <div class="stat"><div class="stat-num" id="s-sessions">0</div><div class="stat-label">Sessions</div></div>
-  <div class="stat"><div class="stat-num" id="s-exercises">0</div><div class="stat-label">Exercises</div></div>
-  <div class="stat"><div class="stat-num" id="s-sets">0</div><div class="stat-label">Total sets</div></div>
-</div>
+<!-- DASHBOARD -->
+<div id="dashboard"></div>
 
 <!-- LOG FORM -->
-<div class="card" id="log-card">
+<div class="card">
   <h2>Log an exercise</h2>
 
   <div class="section-label">When</div>
   <div class="form-row">
     <div><label>Date</label><input type="date" id="f-date" /></div>
-    <div><label>Start time (24hr)</label><input type="time" id="f-starttime" /></div>
+    <div>
+      <label>Start time (HH:MM, 24hr)</label>
+      <input type="text" id="f-starttime" class="time-input" placeholder="14:30" maxlength="5" oninput="formatTimeInput(this)" />
+    </div>
   </div>
   <div class="form-row">
     <div><label>Duration — optional (mins)</label><input type="number" id="f-duration" min="1" placeholder="e.g. 45" /></div>
@@ -167,10 +199,7 @@
   <!-- Strength: per-set weight + reps -->
   <div id="fields-Strength" class="hidden">
     <div class="form-row" style="margin-bottom:6px;">
-      <div>
-        <label>Number of sets</label>
-        <input type="number" id="f-str-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Strength')" />
-      </div>
+      <div><label>Number of sets</label><input type="number" id="f-str-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Strength','f')" /></div>
       <div></div>
     </div>
     <div class="sets-container" id="sets-Strength"></div>
@@ -179,10 +208,7 @@
   <!-- Functional Training: per-set reps only -->
   <div id="fields-Functional" class="hidden">
     <div class="form-row" style="margin-bottom:6px;">
-      <div>
-        <label>Number of sets</label>
-        <input type="number" id="f-fun-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Functional')" />
-      </div>
+      <div><label>Number of sets</label><input type="number" id="f-fun-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Functional','f')" /></div>
       <div></div>
     </div>
     <div class="sets-container" id="sets-Functional"></div>
@@ -203,8 +229,6 @@
       <div><label>Ride time (mins)</label><input type="number" id="f-cyc-time" min="0" placeholder="60" /></div>
     </div>
   </div>
-
-  <!-- Flexibility / Other: notes only -->
 
   <div class="form-full" style="margin-top:4px;">
     <label>Notes (optional)</label>
@@ -232,7 +256,10 @@
     <div class="section-label">When</div>
     <div class="form-row">
       <div><label>Date</label><input type="date" id="e-date" /></div>
-      <div><label>Start time (24hr)</label><input type="time" id="e-starttime" /></div>
+      <div>
+        <label>Start time (HH:MM, 24hr)</label>
+        <input type="text" id="e-starttime" class="time-input" placeholder="14:30" maxlength="5" oninput="formatTimeInput(this)" />
+      </div>
     </div>
     <div class="form-row">
       <div><label>Duration — optional (mins)</label><input type="number" id="e-duration" min="1" placeholder="e.g. 45" /></div>
@@ -254,31 +281,22 @@
       </div>
     </div>
 
-    <!-- Strength edit: per-set -->
     <div id="efields-Strength" class="hidden">
       <div class="form-row" style="margin-bottom:6px;">
-        <div>
-          <label>Number of sets</label>
-          <input type="number" id="e-str-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Strength','e')" />
-        </div>
+        <div><label>Number of sets</label><input type="number" id="e-str-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Strength','e')" /></div>
         <div></div>
       </div>
       <div class="sets-container" id="esets-Strength"></div>
     </div>
 
-    <!-- Functional edit: per-set -->
     <div id="efields-Functional" class="hidden">
       <div class="form-row" style="margin-bottom:6px;">
-        <div>
-          <label>Number of sets</label>
-          <input type="number" id="e-fun-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Functional','e')" />
-        </div>
+        <div><label>Number of sets</label><input type="number" id="e-fun-numsets" min="1" max="20" placeholder="3" oninput="rebuildSets('Functional','e')" /></div>
         <div></div>
       </div>
       <div class="sets-container" id="esets-Functional"></div>
     </div>
 
-    <!-- Walk edit -->
     <div id="efields-Walk" class="hidden">
       <div class="form-row">
         <div><label>Distance (km)</label><input type="number" id="e-walk-dist" min="0" step="0.01" placeholder="5.0" /></div>
@@ -286,7 +304,6 @@
       </div>
     </div>
 
-    <!-- Cycling edit -->
     <div id="efields-Cycling" class="hidden">
       <div class="form-row">
         <div><label>Distance (km)</label><input type="number" id="e-cyc-dist" min="0" step="0.1" placeholder="20.0" /></div>
@@ -307,18 +324,27 @@
 </div>
 
 <script>
-  // ── Category definitions ────────────────────────────────────────────────────
-  // Add new categories here. fieldsId = div#fields-{value} / div#efields-{value}
+  // ── Category definitions ─────────────────────────────────────────────────────
   const CATEGORIES = [
-    { value: 'Strength',   label: 'Strength',            fieldsId: 'fields-Strength'   },
-    { value: 'Functional', label: 'Functional Training', fieldsId: 'fields-Functional' },
-    { value: 'Walk',       label: 'Walk',                fieldsId: 'fields-Walk'        },
-    { value: 'Cycling',    label: 'Cycling',             fieldsId: 'fields-Cycling'     },
-    { value: 'Flexibility',label: 'Flexibility',         fieldsId: null                 },
-    { value: 'Other',      label: 'Other',               fieldsId: null                 },
+    { value: 'Strength',    label: 'Strength',            fieldsId: 'fields-Strength'   },
+    { value: 'Functional',  label: 'Functional Training', fieldsId: 'fields-Functional' },
+    { value: 'Walk',        label: 'Walk',                fieldsId: 'fields-Walk'        },
+    { value: 'Cycling',     label: 'Cycling',             fieldsId: 'fields-Cycling'     },
+    { value: 'Flexibility', label: 'Flexibility',         fieldsId: null                 },
+    { value: 'Other',       label: 'Other',               fieldsId: null                 },
   ];
 
-  // ── State ───────────────────────────────────────────────────────────────────
+  // Colour accent per category for sparklines
+  const CAT_COLOR = {
+    Strength:    '#2d5a27',
+    Functional:  '#185fa5',
+    Walk:        '#0d4a38',
+    Cycling:     '#5c3d0a',
+    Flexibility: '#3a2d8a',
+    Other:       '#6b6960',
+  };
+
+  // ── State ────────────────────────────────────────────────────────────────────
   let entries = [];
   let exerciseNames = {};
   let activeFilter = 'All';
@@ -339,9 +365,12 @@
     } catch(e) {}
   }
 
-  // ── Helpers ─────────────────────────────────────────────────────────────────
+  // ── Helpers ──────────────────────────────────────────────────────────────────
   function todayStr() { return new Date().toISOString().split('T')[0]; }
-  function nowTimeStr() { return new Date().toTimeString().slice(0,5); }
+  function nowTimeStr() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
   function fmtDate(d) {
     if (!d) return '';
     const [y,m,day] = d.split('-');
@@ -349,68 +378,82 @@
     return `${parseInt(day)} ${mo} ${y}`;
   }
   function gv(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
-  function sv(id, v) { const el = document.getElementById(id); if (el) el.value = v != null ? v : ''; }
+  function sv(id, v) { const el = document.getElementById(id); if (el) el.value = (v != null ? v : ''); }
 
-  // ── Per-set builder ─────────────────────────────────────────────────────────
-  // prefix: 'f' (log form) or 'e' (edit modal)
-  // cat: 'Strength' or 'Functional'
+  // ── Time input: enforce HH:MM 24hr ──────────────────────────────────────────
+  function formatTimeInput(el) {
+    let v = el.value.replace(/[^0-9:]/g,'');
+    // Auto-insert colon after 2 digits
+    if (v.length === 2 && !v.includes(':') && el._lastLen !== 3) v = v + ':';
+    el._lastLen = v.length;
+    el.value = v.slice(0,5);
+    // Validate
+    const valid = /^([01]\d|2[0-3]):([0-5]\d)$/.test(el.value);
+    el.classList.toggle('invalid', el.value.length === 5 && !valid);
+  }
+
+  function isValidTime(v) {
+    return !v || /^([01]\d|2[0-3]):([0-5]\d)$/.test(v);
+  }
+
+  // ── Per-set builder ──────────────────────────────────────────────────────────
   function rebuildSets(cat, prefix, existingData) {
     prefix = prefix || 'f';
-    const numId  = prefix === 'f' ? `f-${cat === 'Strength' ? 'str' : 'fun'}-numsets`
-                                  : `e-${cat === 'Strength' ? 'str' : 'fun'}-numsets`;
+    const numId = prefix === 'f'
+      ? `f-${cat === 'Strength' ? 'str' : 'fun'}-numsets`
+      : `e-${cat === 'Strength' ? 'str' : 'fun'}-numsets`;
     const n = parseInt(document.getElementById(numId).value) || 0;
     const containerId = prefix === 'f' ? `sets-${cat}` : `esets-${cat}`;
     const container = document.getElementById(containerId);
     const hasWeight = cat === 'Strength';
-
-    // preserve existing values
-    const prev = collectSets(cat, prefix);
+    const prev = existingData || collectSets(cat, prefix);
 
     let html = '';
     for (let i = 0; i < n; i++) {
-      const prevReps   = existingData ? (existingData[i] ? existingData[i].reps   : '') : (prev[i] ? prev[i].reps   : '');
-      const prevWeight = existingData ? (existingData[i] ? existingData[i].weight : '') : (prev[i] ? prev[i].weight : '');
+      const pr = prev[i] ? prev[i].reps   : '';
+      const pw = prev[i] ? prev[i].weight : '';
       html += `<div class="set-row ${hasWeight ? 'has-weight' : 'no-weight'}">
         <span class="set-num">Set ${i+1}</span>
-        ${hasWeight ? `<input type="number" min="0" step="0.5" placeholder="kg" value="${prevWeight}" id="${prefix}-set-w-${i}" />` : ''}
-        <input type="number" min="1" placeholder="reps" value="${prevReps}" id="${prefix}-set-r-${i}" />
+        ${hasWeight ? `<input type="number" min="0" step="0.5" placeholder="kg" value="${pw}" id="${prefix}-set-w-${i}" />` : ''}
+        <input type="number" min="1" placeholder="reps" value="${pr}" id="${prefix}-set-r-${i}" />
       </div>`;
     }
-    if (n > 0) {
-      html += `<button class="add-set-btn" onclick="addOneSet('${cat}','${prefix}')">+ Add set</button>`;
-    }
+    if (n > 0) html += `<button class="add-set-btn" onclick="addOneSet('${cat}','${prefix}')">+ Add set</button>`;
     container.innerHTML = html;
   }
 
   function addOneSet(cat, prefix) {
-    const numId = prefix === 'f' ? `f-${cat === 'Strength' ? 'str' : 'fun'}-numsets`
-                                 : `e-${cat === 'Strength' ? 'str' : 'fun'}-numsets`;
+    const numId = prefix === 'f'
+      ? `f-${cat === 'Strength' ? 'str' : 'fun'}-numsets`
+      : `e-${cat === 'Strength' ? 'str' : 'fun'}-numsets`;
     const el = document.getElementById(numId);
+    const prev = collectSets(cat, prefix);
     el.value = (parseInt(el.value) || 0) + 1;
-    rebuildSets(cat, prefix);
+    rebuildSets(cat, prefix, prev);
   }
 
   function collectSets(cat, prefix) {
     prefix = prefix || 'f';
-    const numId = prefix === 'f' ? `f-${cat === 'Strength' ? 'str' : 'fun'}-numsets`
-                                 : `e-${cat === 'Strength' ? 'str' : 'fun'}-numsets`;
+    const numId = prefix === 'f'
+      ? `f-${cat === 'Strength' ? 'str' : 'fun'}-numsets`
+      : `e-${cat === 'Strength' ? 'str' : 'fun'}-numsets`;
     const n = parseInt(document.getElementById(numId)?.value) || 0;
     const hasWeight = cat === 'Strength';
     const result = [];
     for (let i = 0; i < n; i++) {
-      const r = gv(`${prefix}-set-r-${i}`);
-      const w = hasWeight ? gv(`${prefix}-set-w-${i}`) : null;
-      result.push({ reps: r, weight: w });
+      result.push({
+        reps:   gv(`${prefix}-set-r-${i}`),
+        weight: hasWeight ? gv(`${prefix}-set-w-${i}`) : null
+      });
     }
     return result;
   }
 
-  // ── Init ────────────────────────────────────────────────────────────────────
+  // ── Init ─────────────────────────────────────────────────────────────────────
   function init() {
     sv('f-date', todayStr());
     sv('f-starttime', nowTimeStr());
 
-    // Populate category selects
     const catHTML = CATEGORIES.map(c => `<option value="${c.value}">${c.label}</option>`).join('');
     document.getElementById('f-category').innerHTML = catHTML;
     document.getElementById('e-category').innerHTML = catHTML;
@@ -423,7 +466,7 @@
     render();
   }
 
-  // ── Category field toggling ─────────────────────────────────────────────────
+  // ── Category toggling ─────────────────────────────────────────────────────────
   function toggleCatFields(cat, pfx) {
     CATEGORIES.forEach(c => {
       const id = pfx === 'e' ? `efields-${c.value}` : `fields-${c.value}`;
@@ -448,14 +491,15 @@
     const cat = gv('e-category');
     toggleCatFields(cat, 'e');
     updateDatalist(cat, 'e');
-    // rebuild sets if switching to a set-based category
     if (cat === 'Strength' || cat === 'Functional') rebuildSets(cat, 'e');
   }
 
-  // ── Log ─────────────────────────────────────────────────────────────────────
+  // ── Log ──────────────────────────────────────────────────────────────────────
   function logWorkout() {
     const ex = document.getElementById('f-exercise').value.trim();
     if (!ex) { alert('Please enter an exercise name.'); return; }
+    const t = gv('f-starttime');
+    if (!isValidTime(t)) { alert('Please enter a valid 24hr time, e.g. 14:30'); return; }
 
     const cat = gv('f-category');
     const entry = buildEntry(cat, 'f', ex);
@@ -471,30 +515,22 @@
   }
 
   function buildEntry(cat, pfx, ex) {
-    const entry = {
-      exercise: ex || gv(`${pfx}-exercise`),
-      category: cat,
+    return {
+      exercise:  ex || gv(`${pfx}-exercise`),
+      category:  cat,
       date:      gv(`${pfx}-date`),
       startTime: gv(`${pfx}-starttime`),
       duration:  gv(`${pfx}-duration`),
       notes:     gv(`${pfx}-notes`),
+      ...(cat === 'Strength' || cat === 'Functional' ? { setData: collectSets(cat, pfx) } : {}),
+      ...(cat === 'Walk'    ? { distance: gv(`${pfx}-walk-dist`), steps: gv(`${pfx}-walk-steps`) } : {}),
+      ...(cat === 'Cycling' ? { distance: gv(`${pfx}-cyc-dist`),  rideTime: gv(`${pfx}-cyc-time`) } : {}),
     };
-
-    if (cat === 'Strength' || cat === 'Functional') {
-      entry.setData = collectSets(cat, pfx);
-    } else if (cat === 'Walk') {
-      entry.distance = gv(`${pfx}-walk-dist`);
-      entry.steps    = gv(`${pfx}-walk-steps`);
-    } else if (cat === 'Cycling') {
-      entry.distance = gv(`${pfx}-cyc-dist`);
-      entry.rideTime = gv(`${pfx}-cyc-time`);
-    }
-    return entry;
   }
 
   function resetForm() {
-    ['f-exercise','f-duration','f-notes','f-walk-dist','f-walk-steps','f-cyc-dist','f-cyc-time',
-     'f-str-numsets','f-fun-numsets']
+    ['f-exercise','f-duration','f-notes','f-walk-dist','f-walk-steps',
+     'f-cyc-dist','f-cyc-time','f-str-numsets','f-fun-numsets']
       .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     document.getElementById('sets-Strength').innerHTML = '';
     document.getElementById('sets-Functional').innerHTML = '';
@@ -503,19 +539,15 @@
     updateDatalist(gv('f-category'), 'f');
   }
 
-  // ── Edit ────────────────────────────────────────────────────────────────────
+  // ── Edit ─────────────────────────────────────────────────────────────────────
   function openEdit(id) {
     const e = entries.find(x => x.id === id);
     if (!e) return;
     editingId = id;
 
-    sv('e-date',      e.date);
-    sv('e-starttime', e.startTime);
-    sv('e-duration',  e.duration);
-    sv('e-notes',     e.notes);
-    sv('e-exercise',  e.exercise);
+    sv('e-date', e.date); sv('e-starttime', e.startTime);
+    sv('e-duration', e.duration); sv('e-notes', e.notes); sv('e-exercise', e.exercise);
 
-    // set category
     document.getElementById('e-category').value = e.category;
     toggleCatFields(e.category, 'e');
     updateDatalist(e.category, 'e');
@@ -525,11 +557,9 @@
       sv(numId, e.setData ? e.setData.length : 0);
       rebuildSets(e.category, 'e', e.setData || []);
     } else if (e.category === 'Walk') {
-      sv('e-walk-dist',  e.distance);
-      sv('e-walk-steps', e.steps);
+      sv('e-walk-dist', e.distance); sv('e-walk-steps', e.steps);
     } else if (e.category === 'Cycling') {
-      sv('e-cyc-dist', e.distance);
-      sv('e-cyc-time', e.rideTime);
+      sv('e-cyc-dist', e.distance); sv('e-cyc-time', e.rideTime);
     }
 
     document.getElementById('edit-modal').classList.remove('hidden');
@@ -545,25 +575,23 @@
   function saveEdit() {
     const ex = document.getElementById('e-exercise').value.trim();
     if (!ex) { alert('Please enter an exercise name.'); return; }
+    const t = gv('e-starttime');
+    if (!isValidTime(t)) { alert('Please enter a valid 24hr time, e.g. 14:30'); return; }
+
     const cat = gv('e-category');
     const updated = buildEntry(cat, 'e', ex);
     const idx = entries.findIndex(x => x.id === editingId);
-    if (idx !== -1) {
-      updated.id = editingId;
-      entries[idx] = updated;
-    }
+    if (idx !== -1) { updated.id = editingId; entries[idx] = updated; }
+
     if (!exerciseNames[cat]) exerciseNames[cat] = new Set();
     exerciseNames[cat].add(ex);
-    save();
-    closeEdit();
-    render();
+    save(); closeEdit(); render();
   }
 
   function deleteEntry(id) {
     if (!confirm('Remove this entry?')) return;
     entries = entries.filter(e => e.id !== id);
-    save();
-    render();
+    save(); render();
   }
 
   function setFilter(cat, btn) {
@@ -573,12 +601,177 @@
     render();
   }
 
-  // ── Render ──────────────────────────────────────────────────────────────────
+  // ── Dashboard ─────────────────────────────────────────────────────────────────
+  function buildDashboard() {
+    const container = document.getElementById('dashboard');
+    if (!entries.length) {
+      container.innerHTML = '';
+      return;
+    }
+
+    // Group entries by category
+    const byCat = {};
+    entries.forEach(e => {
+      if (!byCat[e.category]) byCat[e.category] = [];
+      byCat[e.category].push(e);
+    });
+
+    const activeCats = CATEGORIES.filter(c => byCat[c.value]);
+    if (!activeCats.length) { container.innerHTML = ''; return; }
+
+    // Build cards in pairs
+    let html = '';
+    for (let i = 0; i < activeCats.length; i += 2) {
+      html += '<div class="dash-row">';
+      html += dashCard(activeCats[i], byCat[activeCats[i].value]);
+      if (activeCats[i+1]) html += dashCard(activeCats[i+1], byCat[activeCats[i+1].value]);
+      html += '</div>';
+    }
+
+    container.innerHTML = html;
+
+    // Draw sparklines after DOM insertion
+    activeCats.forEach(c => drawSparkline(c.value, byCat[c.value]));
+  }
+
+  function dashCard(catDef, catEntries) {
+    const n = catEntries.length;
+    const color = CAT_COLOR[catDef.value] || '#6b6960';
+    const mainLine = dashMainStat(catDef.value, catEntries);
+    const subLine  = dashSubStat(catDef.value, catEntries);
+
+    return `<div class="dash-card">
+      <div class="dash-top">
+        <span class="dash-cat">${catDef.label}</span>
+        <span class="dash-count">${n} session${n !== 1 ? 's' : ''}</span>
+      </div>
+      <div class="dash-main">${mainLine}</div>
+      ${subLine ? `<div class="dash-sub">${subLine}</div>` : ''}
+      <canvas class="dash-spark" id="spark-${catDef.value}" width="200" height="32"></canvas>
+    </div>`;
+  }
+
+  function dashMainStat(cat, es) {
+    const last = es[0]; // most recent (entries are newest-first)
+    if (cat === 'Walk') {
+      const totalKm = es.reduce((s,e) => s + (parseFloat(e.distance)||0), 0);
+      return totalKm ? `${totalKm.toFixed(1)} km total` : `${es.length} walk${es.length!==1?'s':''}`;
+    }
+    if (cat === 'Cycling') {
+      const totalKm = es.reduce((s,e) => s + (parseFloat(e.distance)||0), 0);
+      return totalKm ? `${totalKm.toFixed(1)} km total` : `${es.length} ride${es.length!==1?'s':''}`;
+    }
+    if (cat === 'Strength' || cat === 'Functional') {
+      const totalSets = es.reduce((s,e) => s + (e.setData ? e.setData.length : 0), 0);
+      return totalSets ? `${totalSets} sets logged` : `${es.length} session${es.length!==1?'s':''}`;
+    }
+    return `${es.length} session${es.length!==1?'s':''}`;
+  }
+
+  function dashSubStat(cat, es) {
+    if (cat === 'Walk') {
+      const lastDist = parseFloat(es[0].distance);
+      const lastSteps = parseInt(es[0].steps);
+      const parts = [];
+      if (lastDist) parts.push(`Last: ${lastDist} km`);
+      if (lastSteps) parts.push(`${lastSteps.toLocaleString()} steps`);
+      return parts.join(' · ') || 'Last session';
+    }
+    if (cat === 'Cycling') {
+      const lastDist = parseFloat(es[0].distance);
+      const lastTime = parseInt(es[0].rideTime);
+      const parts = [];
+      if (lastDist) parts.push(`Last: ${lastDist} km`);
+      if (lastTime) parts.push(`${lastTime} mins`);
+      return parts.join(' · ') || 'Last session';
+    }
+    if (cat === 'Strength') {
+      // heaviest single set weight across all entries
+      let maxW = 0;
+      es.forEach(e => { if (e.setData) e.setData.forEach(s => { if (parseFloat(s.weight) > maxW) maxW = parseFloat(s.weight); }); });
+      return maxW ? `Best weight: ${maxW} kg` : '';
+    }
+    if (cat === 'Functional') {
+      const totalReps = es.reduce((s,e) => s + (e.setData ? e.setData.reduce((r,x) => r+(parseInt(x.reps)||0),0) : 0), 0);
+      return totalReps ? `${totalReps} total reps` : '';
+    }
+    return '';
+  }
+
+  function drawSparkline(catValue, catEntries) {
+    const canvas = document.getElementById(`spark-${catValue}`);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.offsetWidth || 200;
+    const H = 32;
+    canvas.width = W;
+
+    // Data points: one per session, sorted oldest→newest
+    const sorted = [...catEntries].sort((a,b) => (a.date||'') < (b.date||'') ? -1 : 1);
+
+    let values;
+    if (catValue === 'Walk' || catValue === 'Cycling') {
+      values = sorted.map(e => parseFloat(e.distance) || 0);
+    } else if (catValue === 'Strength' || catValue === 'Functional') {
+      values = sorted.map(e => e.setData ? e.setData.length : 0);
+    } else {
+      values = sorted.map(() => 1); // flat line for flexibility/other
+    }
+
+    if (values.length < 2) {
+      // Single point: draw a dot
+      const color = CAT_COLOR[catValue] || '#999';
+      ctx.beginPath();
+      ctx.arc(W/2, H/2, 3, 0, Math.PI*2);
+      ctx.fillStyle = color + 'cc';
+      ctx.fill();
+      return;
+    }
+
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const range = max - min || 1;
+    const pad = 4;
+
+    const pts = values.map((v, i) => ({
+      x: pad + (i / (values.length - 1)) * (W - pad*2),
+      y: H - pad - ((v - min) / range) * (H - pad*2)
+    }));
+
+    const color = CAT_COLOR[catValue] || '#999';
+
+    // Fill area
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, H);
+    pts.forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(pts[pts.length-1].x, H);
+    ctx.closePath();
+    ctx.fillStyle = color + '22';
+    ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    pts.forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.strokeStyle = color + 'bb';
+    ctx.lineWidth = 1.5;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // Last dot
+    const last = pts[pts.length-1];
+    ctx.beginPath();
+    ctx.arc(last.x, last.y, 3, 0, Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  // ── Render history ────────────────────────────────────────────────────────────
   function renderSetDetails(setData, hasWeight) {
     if (!setData || !setData.length) return '';
     const rows = setData.map((s, i) => {
       const parts = [];
-      if (s.reps)   parts.push(`${s.reps} reps`);
+      if (s.reps) parts.push(`${s.reps} reps`);
       if (hasWeight && s.weight) parts.push(`${s.weight} kg`);
       return `<span class="set-detail-row">S${i+1}: ${parts.join(' @ ')}</span>`;
     }).join('');
@@ -586,6 +779,8 @@
   }
 
   function render() {
+    buildDashboard();
+
     const filtered = activeFilter === 'All' ? entries : entries.filter(e => e.category === activeFilter);
     const list = document.getElementById('history-list');
 
@@ -600,9 +795,7 @@
         if (e.rideTime) b.push(`<span class="badge badge-dur">${e.rideTime} min ride</span>`);
         if (e.duration) b.push(`<span class="badge badge-dur">${e.duration} mins</span>`);
 
-        const hasWeight = e.category === 'Strength';
-        const setDetails = renderSetDetails(e.setData, hasWeight);
-
+        const setDetails = renderSetDetails(e.setData, e.category === 'Strength');
         return `<div class="entry">
           <div style="min-width:0;flex:1;">
             <div class="entry-name">${e.exercise}</div>
@@ -622,20 +815,9 @@
       }).join('');
     }
 
-    // Stats
-    let totalSets = 0;
-    entries.forEach(e => {
-      if (e.setData) totalSets += e.setData.length;
-    });
-    const days = new Set(entries.map(e => e.date)).size;
-    document.getElementById('s-sessions').textContent = days;
-    document.getElementById('s-exercises').textContent = entries.length;
-    document.getElementById('s-sets').textContent = totalSets;
-
     updateDatalist(gv('f-category'), 'f');
   }
 
-  // Close modal on overlay click
   document.getElementById('edit-modal').addEventListener('click', function(ev) {
     if (ev.target === this) closeEdit();
   });
